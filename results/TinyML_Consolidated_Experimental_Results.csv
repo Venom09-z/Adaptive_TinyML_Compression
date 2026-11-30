@@ -1,0 +1,9 @@
+Model,Category,Parameters,Model_Size_MB,Validation_Accuracy,Validation_Macro_F1,Test_Accuracy,Test_Macro_F1,TFLite_Latency_ms
+EfficientNetB0,Teacher,4062381,27.728,0.927406,0.917514,,,
+ResNet50,Teacher,23608202,200.941,0.926591,0.919645,,,
+MobileNetV3Large,Teacher,3005962,24.31,0.915987,0.910669,,,
+TinyDSCNN Baseline FP16,Student,67498,0.141071,0.695759,0.678469,,,1.9428
+TinyDSCNN Width 0.75 FP16,Compressed Student,40066,0.093014,0.720228,0.70226,0.7349,0.7194,1.705528
+TinyDSCNN Width 0.75 INT8,Compressed Student,40066,0.071877,0.717781,0.700569,,,2.932002
+TinyDSCNN Width 0.50 FP16,Compressed Student,19674,0.055496,0.668842,0.653093,,,0.938767
+TinyDSCNN Width 0.50 INT8,Compressed Student,19674,0.046043,0.650082,0.633819,,,1.59198
