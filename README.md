@@ -1,123 +1,158 @@
-# ⚡ Adaptive Multi-Objective TinyML Compression
+# ⚡ Adaptive TinyML Compression Framework
 
-### Sustainable Edge Intelligence using Reinforcement Learning & Knowledge Distillation
+<div align="center">
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.13-blue?logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/TensorFlow-Keras-orange?logo=tensorflow&logoColor=white" />
-  <img src="https://img.shields.io/badge/TFLite-Edge%20AI-blue?logo=google" />
-  <img src="https://img.shields.io/badge/RL-PPO-purple" />
-  <img src="https://img.shields.io/badge/Research-TinyML-success" />
-</p>
+<a href="https://github.com/Venom09-z/Adaptive-TinyML-Compression">
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:101B35,50:283B70,100:7655A6&height=190&section=header&text=ADAPTIVE%20TINYML&fontSize=42&fontColor=FFFFFF&fontAlignY=42&desc=Reinforcement%20Learning%20%C3%97%20Knowledge%20Distillation&descSize=16&descAlignY=65&animation=fadeIn" width="100%" />
+</a>
 
-## 🚀 Overview
+**Making Deep Learning models smaller, faster and deployment-aware.**
 
-An adaptive TinyML framework that combines **Knowledge Distillation (KD), structured model compression, quantization, and Proximal Policy Optimization (PPO)** to select compact neural network configurations for resource-constrained edge environments.
+<br/>
 
-The framework balances three objectives:
+<img src="https://img.shields.io/badge/DOMAIN-TinyML-6C63FF?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/FRAMEWORK-TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white"/>
+<img src="https://img.shields.io/badge/RL-PPO-8B5CF6?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/STATUS-Research%20Prototype-16A085?style=for-the-badge"/>
 
-- 🎯 Classification performance
-- 📦 Model size
-- ⚡ Inference latency
+</div>
 
-## 🧠 Proposed Workflow
+---
 
-```text
-Dataset Preparation
-        ↓
-Teacher Model Training
-        ↓
-Knowledge Distillation
-        ↓
-TinyDSCNN Student Model
-        ↓
-Structured Width Compression
-        ↓
-FP16 / INT8 Quantization
-        ↓
-Pareto Analysis
-        ↓
-PPO-Based Adaptive Selection
-        ↓
-Final Evaluation
+## ◈ The Idea
+
+Can a neural network become significantly smaller without sacrificing too much predictive performance?
+
+This project develops an **adaptive multi-objective TinyML compression framework** combining Knowledge Distillation, structured width reduction, quantization and PPO-based configuration selection.
+
+The goal is to balance three competing deployment objectives:
+
+`Model Accuracy` · `Model Size` · `Inference Latency`
+
+## ◈ Framework Architecture
+
+```mermaid
+flowchart TD
+    A["Garbage Classification Dataset"] --> B["Teacher Model Training"]
+    B --> C["Knowledge Distillation"]
+    C --> D["TinyDSCNN Student"]
+    D --> E["Structured Width Compression"]
+    E --> F["FP16 / INT8 Quantization"]
+    F --> G["Candidate Evaluation"]
+    G --> H["Pareto Analysis"]
+    H --> I["PPO Adaptive Selection"]
+    I --> J["Selected TinyML Configuration"]
+    J --> K["Final Evaluation"]
 ```
 
-## 📊 Key Results
+<div align="center">
 
-<p align="center">
-  <strong>Selected Model: TinyDSCNN — Width 0.75 FP16</strong>
-</p>
+<img src="https://img.shields.io/badge/TEACHERS-EfficientNetB0%20%7C%20ResNet50%20%7C%20MobileNetV3-263B63?style=flat-square"/>
+<img src="https://img.shields.io/badge/STUDENT-TinyDSCNN-7655A6?style=flat-square"/>
+<img src="https://img.shields.io/badge/QUANTIZATION-FP16%20%7C%20INT8-168B85?style=flat-square"/>
 
-<table align="center">
-  <tr>
-    <td align="center">
-      <h2>73.49%</h2>
-      <sub>Test Accuracy</sub>
-    </td>
-    <td align="center">
-      <h2>71.94%</h2>
-      <sub>Test Macro F1</sub>
-    </td>
-    <td align="center">
-      <h2>0.093 MB</h2>
-      <sub>TFLite Size</sub>
-    </td>
-    <td align="center">
-      <h2>1.713 ms</h2>
-      <sub>Median Latency</sub>
-    </td>
-  </tr>
-</table>
+</div>
 
-| Compression Metric | Improvement |
-|---|---:|
-| Parameters | 40.64% reduction |
-| TFLite model size | 34.07% reduction |
-| Validation Macro F1 | +2.38 percentage points |
-| Median inference latency | 12.21% lower |
+## ◈ Key Results
 
-*Comparisons are against the baseline TinyDSCNN FP16 student. Latency was measured in the Kaggle runtime.*
+<div align="center">
 
-## 🛠️ Tech Stack
+| **73.49%** | **71.94%** | **0.093 MB** | **1.713 ms** |
+|:---:|:---:|:---:|:---:|
+| Test Accuracy | Test Macro F1 | TFLite Size | Median Latency |
 
-`Python` · `TensorFlow/Keras` · `TensorFlow Lite` · `PyTorch` · `Stable-Baselines3` · `Gymnasium` · `NumPy` · `Pandas` · `Scikit-learn` · `Matplotlib`
+</div>
 
-## 📁 Repository Structure
+### Selected Model — TinyDSCNN Width 0.75 FP16
+
+| Metric | Result |
+|:---|---:|
+| Parameters | 40,066 |
+| Parameter reduction | 40.64% |
+| TFLite size reduction | 34.07% |
+| Validation Macro F1 | 70.23% |
+| Final Test Macro F1 | 71.94% |
+
+<details>
+<summary><b>📊 More experimental findings</b></summary>
+
+- PPO mean reward: **0.7101**, compared with **0.6588** for the best fixed strategy in the initial comparison.
+- PPO oracle match rate: **77.20%**.
+- Width 0.75 INT8 achieved validation Macro F1 of **70.06%** with a 0.0719 MB model.
+- Width 0.50 FP16 achieved a median latency of approximately **0.939 ms**, with a lower Macro F1 of **65.31%**.
+
+</details>
+
+## ◈ Research Visuals
+
+<div align="center">
+
+### Experimental Dashboard
+
+<img src="visualizations/TinyML_Expanded_Research_Dashboard.png" width="100%" alt="TinyML experimental research dashboard"/>
+
+<br/><br/>
+
+### Confusion Matrix
+
+<img src="visualizations/TinyML_Final_confusion_matrix.png" width="75%" alt="Final model confusion matrix"/>
+
+</div>
+
+## ◈ Technology Stack
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"/>
+<img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white"/>
+<img src="https://img.shields.io/badge/TFLite-FF6F00?style=flat-square&logo=tensorflow&logoColor=white"/>
+<img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white"/>
+<img src="https://img.shields.io/badge/Stable--Baselines3-6C63FF?style=flat-square"/>
+<img src="https://img.shields.io/badge/Gymnasium-008C72?style=flat-square"/>
+<img src="https://img.shields.io/badge/Scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white"/>
+<img src="https://img.shields.io/badge/Kaggle-20BEFF?style=flat-square&logo=kaggle&logoColor=white"/>
+
+</div>
+
+## ◈ Repository Structure
 
 ```text
 Adaptive-TinyML-Compression/
 │
-├── results/          # Experimental CSV results
-├── visualizations/   # Research graphs and dashboards
-├── models/           # PPO agent and compressed models
-├── README.md
-├── requirements.txt
-└── TinyML_Research.ipynb
+├── results/             # Experimental CSV results
+├── visualizations/      # Research plots and dashboards
+├── models/              # Student, TFLite and PPO artifacts
+├── TinyML_Research.ipynb
+└── README.md
 ```
 
-## 📈 Research Highlights
+## ◈ Research Scope & Limitations
 
-- Knowledge distillation using weighted hard-label and soft-label learning.
-- Lightweight TinyDSCNN student architecture.
-- Structured width reduction and FP16/INT8 quantization.
-- Pareto-based multi-objective evaluation.
-- PPO policy for adaptive selection among six evaluated configurations.
-- Robustness testing under brightness, contrast, and Gaussian noise disturbances.
+- PPO selects among six pre-evaluated compression configurations; it does not generate new neural network architectures.
+- Inference latency was measured in the Kaggle environment, not on physical edge hardware.
+- Physical energy consumption was not measured.
+- Robustness experiments were conducted using the validation data.
 
-## ⚠️ Experimental Notes
+## ◈ Explore the Project
 
-Experiments were conducted using Kaggle. Latency represents software measurements, not dedicated edge-hardware benchmarks. Physical energy consumption was not measured. The PPO agent selects from pre-evaluated configurations rather than generating new architectures.
+<div align="center">
 
-## 👩‍💻 Author
+<a href="https://github.com/Venom09-z/Adaptive-TinyML-Compression/tree/main/results">
+<img src="https://img.shields.io/badge/📈_EXPERIMENTAL_RESULTS-263B63?style=for-the-badge"/>
+</a>
+<a href="https://github.com/Venom09-z/Adaptive-TinyML-Compression/tree/main/visualizations">
+<img src="https://img.shields.io/badge/📊_VISUALIZATIONS-7655A6?style=for-the-badge"/>
+</a>
+<a href="https://github.com/Venom09-z/Adaptive-TinyML-Compression/tree/main/models">
+<img src="https://img.shields.io/badge/🧠_MODEL_ARTIFACTS-168B85?style=for-the-badge"/>
+</a>
 
-**Priyanka Panigrahi**
+<br/><br/>
 
-Computer Science & Engineering | AI/ML Research
+**Developed by Priyanka Panigrahi**
 
-[GitHub](https://github.com/Venom09-z)
+*Exploring the intersection of Deep Learning, Reinforcement Learning and Sustainable Edge AI.*
 
----
+<a href="https://github.com/Venom09-z">GitHub Profile</a>
 
-<p align="center">
-  <b>Building efficient AI for resource-constrained edge intelligence.</b>
-</p>
+</div>
